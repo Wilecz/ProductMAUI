@@ -15,6 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -24,7 +25,7 @@
 
         <TextBlock Grid.Row="0"
                    Grid.Column="0"
-                   Grid.ColumnSpan="2"
+                   Grid.ColumnSpan="3"
                    Text="Catalog of Products"
                    HorizontalAlignment="Center"
                    FontSize="24"
@@ -33,6 +34,7 @@
 
         <ListBox x:Name="ProductListBox"
                  Grid.Row="1"
+                 Grid.RowSpan="2"
                  Grid.Column="0"
                  Background="#FF29161E"
                  HorizontalAlignment="Stretch"
@@ -105,79 +107,139 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+        
+        <GroupBox Header="Product Details"
+                  Grid.Row="1"
+                  Grid.Column="1"
+                  Background="#FF29161E"
+                  Margin="30,0,0,0"
+                  Foreground="White">
+            <StackPanel Grid.Row="1"
+                        Grid.Column="1"
+                        Margin="20,0,0,0"
+                        DataContext="{Binding SelectedItem, ElementName=ProductListBox}">
+                <TextBlock Text="Name: " FontSize="12" Foreground="White"/>
+                <TextBox Text="{Binding Name}"
+                         FontSize="18"
+                         Foreground="White"
+                         Background="#332269"
+                         BorderThickness="2"
+                         BorderBrush="#110034"
+                         x:Name="NameTextBox"
+                         FontWeight="Bold"
+                         TextWrapping="Wrap"/>
 
-        <StackPanel Grid.Row="1"
-                    Grid.Column="1"
-                    Margin="20,0,0,0"
-                    DataContext="{Binding SelectedItem, ElementName=ProductListBox}">
-            <TextBlock Text="{Binding Name}"
-                       FontSize="28"
-                       FontWeight="Bold"
-                       Foreground="White"
-                       TextWrapping="Wrap"/>
+                <TextBlock Text="Cost(zł): " FontSize="12" Foreground="White"/>
+                <TextBox Text="{Binding Cost}"
+                         FontSize="18"
+                         Foreground="White"
+                         Background="#332269"
+                         BorderThickness="2"
+                         BorderBrush="#110034"
+                         x:Name="CostTextBox"/>
 
-            <TextBlock Text="{Binding Cost, StringFormat={}{0:F2}zł}"
-                       FontSize="20"
-                       Foreground="White"/>
+                <TextBlock Text="Category: " FontSize="12" Foreground="White"/>
+                <TextBox Text="{Binding Category}"
+                         FontSize="18"
+                         Foreground="White"
+                         Background="#332269"
+                         BorderThickness="2"
+                         BorderBrush="#110034"
+                         x:Name="CategoryTextBox"
+                         TextWrapping="Wrap"/>
 
-            <TextBlock Text="{Binding Category}"
-                       FontSize="20"
-                       Foreground="White"
-                       TextWrapping="Wrap"/>
+                <TextBlock Text="Quantity: " FontSize="12" Foreground="White"/>
+                <TextBox Text="{Binding Quantity}"
+                         FontSize="18"
+                         Foreground="White"
+                         Background="#332269"
+                         BorderThickness="2"
+                         BorderBrush="#110034"
+                         x:Name="QuantityTextBox"/>
 
-            <TextBlock Text="{Binding Quantity}"
-                       FontSize="20"
-                       Foreground="White"/>
+                <TextBlock Text="Producer: " FontSize="12" Foreground="White"/>
+                <TextBox Text="{Binding Producer}"
+                         FontSize="18"
+                         Foreground="White"
+                         Background="#332269"
+                         BorderThickness="2"
+                         BorderBrush="#110034"
+                         x:Name="ProducerTextBox"
+                         TextWrapping="Wrap"/>
 
-            <TextBlock Text="{Binding Producer}"
-                       FontSize="20"
-                       Foreground="White"
-                       TextWrapping="Wrap"/>
+                <Border Width="80"
+                        Height="80"
+                        Margin="5"
+                        HorizontalAlignment="Left"
+                        Background="{Binding Color}"
+                        ToolTip="{Binding Color}"
+                        BorderBrush="Black"
+                        BorderThickness="5"
+                        CornerRadius="3">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Color}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Product Details"
+                  Grid.Row="2"
+                  Background="#FF29161E"
+                  Grid.Column="1"
+                  Margin="30,0,0,0"
+                  Foreground="White">
+            <StackPanel Grid.Row="1"
+                        Grid.Column="1"
+                        Margin="20,0,0,0">
+                <TextBlock Text="Sort by: " FontSize="12" Foreground="White"/>
+                <ListBox Foreground="White"
+                        Background="#332269"
+                        BorderThickness="2"
+                        BorderBrush="#110034"
+                        SelectionChanged="SortByListBoxChanged"
+                        x:Name="SortByListBox">
+                    <ListBoxItem Content="Name" />
+                    <ListBoxItem Content="Cost" />
+                    <ListBoxItem Content="Category" />
+                    <ListBoxItem Content="Quantity" />
+                    <ListBoxItem Content="Producer" />
+                </ListBox>
+            </StackPanel>
+        </GroupBox>
 
-            <Border Width="80"
-                    Height="80"
-                    Margin="5"
-                    HorizontalAlignment="Left"
-                    Background="{Binding Color}"
-                    ToolTip="{Binding Color}"
-                    BorderBrush="Black"
-                    BorderThickness="5"
-                    CornerRadius="3">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Color}" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-            </Border>
-        </StackPanel>
-
-        <StackPanel Grid.Row="2"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    Orientation="Horizontal"
+        <Grid Grid.Row="3"
+              Grid.Column="0"
+              Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal"
                     Margin="20,0,0,0">
-            <TextBlock Text="Products: "
+                <TextBlock Text="Products: "
                        Foreground="White"/>
-            <TextBlock x:Name="NumberProductsTextBlock"
+                <TextBlock x:Name="NumberProductsTextBlock"
                        FontWeight="Bold"
                        Foreground="White"/>
-            <TextBlock Text=" | Value of inventory: "
+                <TextBlock Text=" | Value of inventory: "
                        Foreground="White"/>
-            <TextBlock x:Name="ValueInventoryTextBlock"
+                <TextBlock x:Name="ValueInventoryTextBlock"
                        FontWeight="Bold"
                        Foreground="White"/>
-        </StackPanel>
+            </StackPanel>
 
-        <TextBlock x:Name="WarehouseValueTextBlock"
-                   Grid.Row="2"
-                   Grid.Column="1"
+            <TextBlock x:Name="WarehouseValueTextBlock"
                    Text="Warehouse Value: "
                    FontWeight="Bold"
+                   Grid.Column="1"
                    Foreground="White"
                    HorizontalAlignment="Right"/>
+        </Grid>
     </Grid>
 </Window>
