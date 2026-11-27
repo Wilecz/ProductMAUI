@@ -13,8 +13,8 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1.7*"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -112,11 +112,11 @@
                   Grid.Row="1"
                   Grid.Column="1"
                   Background="#FF29161E"
-                  Margin="30,0,0,0"
+                  Margin="20,0,0,0"
                   Foreground="White">
             <StackPanel Grid.Row="1"
                         Grid.Column="1"
-                        Margin="20,0,0,0"
+                        Margin="10,0,10,0"
                         DataContext="{Binding SelectedItem, ElementName=ProductListBox}">
                 <TextBlock Text="Name: " FontSize="12" Foreground="White"/>
                 <TextBox Text="{Binding Name}"
@@ -192,11 +192,11 @@
                   Grid.Row="2"
                   Background="#FF29161E"
                   Grid.Column="1"
-                  Margin="30,0,0,0"
+                  Margin="20,0,0,0"
                   Foreground="White">
             <StackPanel Grid.Row="1"
                         Grid.Column="1"
-                        Margin="20,0,0,0">
+                        Margin="10,0,10,0">
                 <TextBlock Text="Sort by: " FontSize="12" Foreground="White"/>
                 <ListBox Foreground="White"
                         Background="#332269"
@@ -221,7 +221,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal"
-                    Margin="20,0,0,0">
+                    Margin="10,0,0,0">
                 <TextBlock Text="Products: "
                        Foreground="White"/>
                 <TextBlock x:Name="NumberProductsTextBlock"

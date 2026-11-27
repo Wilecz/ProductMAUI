@@ -33,26 +33,21 @@ namespace ProductWPF
         }
         private void SortByListBoxChanged(object sender, SelectionChangedEventArgs e)
         {
-            if(SortByListBox.SelectedItem != null)
+            if(SortByListBox.SelectedItem.ToString() == "Name")
             {
-                switch (SortByListBox.SelectedItem.ToString())
-                {
-                    case "Name":
-                        products = products.OrderBy(p => p.Name).ToList();
-                        break;
-                    case "Cost":
-                        products = products.OrderBy(p => p.Cost).ToList();
-                        break;
-                    case "Category":
-                        products = products.OrderBy(p => p.Category).ToList();
-                        break;
-                    case "Quantity":
-                        products = products.OrderBy(p => p.Quantity).ToList();
-                        break;
-                    case "Producer":
-                        products = products.OfType<Parts>().OrderBy(p => p.Producer).Cast<Products>().ToList();
-                        break;
-                }
+                products = products.OrderBy(p => p.Name).ToList();
+            }
+            else if (SortByListBox.SelectedItem.ToString() == "Cost")
+            {
+                products = products.OrderBy(p => p.Cost).ToList();
+            }
+            else if (SortByListBox.SelectedItem.ToString() == "Category")
+            {
+                products = products.OrderBy(p => p.Category).ToList();
+            }
+            else if (SortByListBox.SelectedItem.ToString() == "Quantity")
+            {
+                products = products.OrderBy(p => p.Quantity).ToList();
             }
             LoadProducts();
         }
