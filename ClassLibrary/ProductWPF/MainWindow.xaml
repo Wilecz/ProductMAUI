@@ -209,11 +209,11 @@
                             Margin="10,0,10,0">
                     <TextBlock Text="Sort by: " FontSize="12" Foreground="White"/>
                     <ListBox Foreground="White"
-                            Background="#332269"
-                            BorderThickness="2"
-                            BorderBrush="#110034"
-                            SelectionChanged="SortByListBoxChanged"
-                            x:Name="SortByListBox">
+                                Background="#332269"
+                                BorderThickness="2"
+                                BorderBrush="#110034"
+                                SelectionChanged="SortByListBoxChanged"
+                                x:Name="SortByListBox">
                         <ListBoxItem Content="Name" />
                         <ListBoxItem Content="Cost" />
                         <ListBoxItem Content="Category" />
@@ -233,77 +233,79 @@
                     </ComboBox>
                     <TextBlock Text="Name: " FontSize="12" Foreground="White"/>
                     <TextBox Text="{Binding Name}"
-                         FontSize="18"
-                         Foreground="White"
-                         Background="#332269"
-                         BorderThickness="2"
-                         BorderBrush="#110034"
-                         x:Name="NameAddTextBox"
-                         FontWeight="Bold"
-                         TextWrapping="Wrap"/>
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#332269"
+                             BorderThickness="2"
+                             BorderBrush="#110034"
+                             x:Name="NameAddTextBox"
+                             FontWeight="Bold"
+                             TextWrapping="Wrap"/>
 
                     <TextBlock Text="Cost(zł): " FontSize="12" Foreground="White"/>
                     <TextBox Text="{Binding Cost}"
-                         FontSize="18"
-                         Foreground="White"
-                         Background="#332269"
-                         BorderThickness="2"
-                         BorderBrush="#110034"
-                         x:Name="CostAddTextBox"/>
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#332269"
+                             BorderThickness="2"
+                             BorderBrush="#110034"
+                             x:Name="CostAddTextBox"/>
 
                     <TextBlock Text="Category: " FontSize="12" Foreground="White"/>
                     <TextBox Text="{Binding Category}"
-                         FontSize="18"
-                         Foreground="White"
-                         Background="#332269"
-                         BorderThickness="2"
-                         BorderBrush="#110034"
-                         x:Name="CategoryAddTextBox"
-                         TextWrapping="Wrap"/>
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#332269"
+                             BorderThickness="2"
+                             BorderBrush="#110034"
+                             x:Name="CategoryAddTextBox"
+                             TextWrapping="Wrap"/>
 
                     <TextBlock Text="Quantity: " FontSize="12" Foreground="White"/>
                     <TextBox Text="{Binding Quantity}"
-                         FontSize="18"
-                         Foreground="White"
-                         Background="#332269"
-                         BorderThickness="2"
-                         BorderBrush="#110034"
-                         x:Name="QuantityAddTextBox"/>
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#332269"
+                             BorderThickness="2"
+                             BorderBrush="#110034"
+                             x:Name="QuantityAddTextBox"/>
 
                     <TextBlock Text="Producer: " FontSize="12" Foreground="White" x:Name="ProducerAddTextBlock"/>
                     <TextBox Text="{Binding Producer}"
-                         FontSize="18"
-                         Foreground="White"
-                         Background="#332269"
-                         BorderThickness="2"
-                         BorderBrush="#110034"
-                         x:Name="ProducerAddTextBox"
-                         TextWrapping="Wrap"/>
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#332269"
+                             BorderThickness="2"
+                             BorderBrush="#110034"
+                             x:Name="ProducerAddTextBox"
+                             TextWrapping="Wrap"/>
                     <TextBlock Text="Color: " FontSize="12" Foreground="White" x:Name="ColorAddTextBlock"/>
                     <TextBox Text="{Binding Color}"
-                         FontSize="18"
-                         Foreground="White"
-                         Background="#332269"
-                         BorderThickness="2"
-                         BorderBrush="#110034"
-                         x:Name="ColorAddTextBox"/>
+                             FontSize="18"
+                             Foreground="White"
+                             Background="#332269"
+                             BorderThickness="2"
+                             BorderBrush="#110034"
+                             x:Name="ColorAddTextBox"/>
                     <Button
-                         Padding="10,5"
-                         x:Name="AddProductButton"
-                         BorderBrush="#110034"
-                         BorderThickness="2"
-                         Foreground="White"
-                         Background="#332269"
-                         Content="Add Product"
-                         Click="AddProductButton_Click"/>
+                             Padding="10,5"
+                             x:Name="AddProductButton"
+                             BorderBrush="#110034"
+                             BorderThickness="2"
+                             Foreground="White"
+                             Background="#332269"
+                             Content="Add Product"
+                             Click="AddProductButton_Click"/>
                 </StackPanel>
             </ScrollViewer>
         </GroupBox>
 
         <Grid Grid.Row="3"
               Grid.Column="0"
+              Grid.ColumnSpan="3"
               Margin="0,20,0,0">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3.5*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
@@ -320,11 +322,22 @@
                        FontWeight="Bold"
                        Foreground="White"/>
             </StackPanel>
+            <Button
+                Grid.Column="1"
+                Padding="10,5"
+                Width="120"
+                x:Name="DeleteProductButton"
+                BorderBrush="#110034"
+                BorderThickness="2"
+                Foreground="White"
+                Background="#332269"
+                Content="Delete Product"
+                Click="DeleteProductButton_Click"/>
 
             <TextBlock x:Name="WarehouseValueTextBlock"
                    Text="Warehouse Value: "
                    FontWeight="Bold"
-                   Grid.Column="1"
+                   Grid.Column="2"
                    Foreground="White"
                    HorizontalAlignment="Right"/>
         </Grid>

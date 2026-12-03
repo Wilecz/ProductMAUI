@@ -107,6 +107,18 @@ namespace ProductWPF
             }
             LoadProducts();
         }
+        private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProductListBox.SelectedIndex >= 0 && ProductListBox.SelectedIndex < products.Count)
+            {
+                products.RemoveAt(ProductListBox.SelectedIndex);
+                LoadProducts();
+            }
+            else
+            {
+                MessageBox.Show("Select a product to delete.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
         private void TypeComboBoxChanged(object sender, SelectionChangedEventArgs e)
         {
             if (TypeComboBox.SelectedItem is not ComboBoxItem selectedType)
