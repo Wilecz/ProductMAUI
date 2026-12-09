@@ -208,23 +208,25 @@
                             Grid.Column="1"
                             Margin="10,0,10,0">
                     <TextBlock Text="Sort by: " FontSize="12" Foreground="White"/>
-                    <ListBox Foreground="White"
+                    <ComboBox Foreground="Black"
                                 Background="#332269"
                                 BorderThickness="2"
                                 BorderBrush="#110034"
-                                SelectionChanged="SortByListBoxChanged"
-                                x:Name="SortByListBox">
-                        <ListBoxItem Content="Name" />
-                        <ListBoxItem Content="Cost" />
-                        <ListBoxItem Content="Category" />
-                        <ListBoxItem Content="Quantity" />
-                    </ListBox>
+                                SelectionChanged="SortByComboBoxChanged"
+                                SelectedIndex="0"
+                                x:Name="SortByComboBox">
+                        <ComboBoxItem Content="Name" />
+                        <ComboBoxItem Content="Cost" />
+                        <ComboBoxItem Content="Category" />
+                        <ComboBoxItem Content="Quantity" />
+                    </ComboBox>
                     <TextBlock Text="Type: " FontSize="12" Foreground="White"/>
                     <ComboBox Foreground="Black"
                               Background="#332269"
                               BorderThickness="2"
                               BorderBrush="#110034"
                               SelectionChanged="TypeComboBoxChanged"
+                              SelectedIndex="0"
                               x:Name="TypeComboBox">
                         <ComboBoxItem Content="Product" />
                         <ComboBoxItem Content="Accessory" />
@@ -270,18 +272,20 @@
                              BorderBrush="#110034"
                              x:Name="QuantityAddTextBox"/>
 
-                    <TextBlock Text="Producer: " FontSize="12" Foreground="White" x:Name="ProducerAddTextBlock"/>
+                    <TextBlock Text="Producer: " FontSize="12" Foreground="White" x:Name="ProducerAddTextBlock" Visibility="Collapsed"/>
                     <TextBox Text="{Binding Producer}"
                              FontSize="18"
+                             Visibility="Collapsed"
                              Foreground="White"
                              Background="#332269"
                              BorderThickness="2"
                              BorderBrush="#110034"
                              x:Name="ProducerAddTextBox"
                              TextWrapping="Wrap"/>
-                    <TextBlock Text="Color: " FontSize="12" Foreground="White" x:Name="ColorAddTextBlock"/>
+                    <TextBlock Text="Color: " FontSize="12" Foreground="White" x:Name="ColorAddTextBlock" Visibility="Collapsed"/>
                     <TextBox Text="{Binding Color}"
                              FontSize="18"
+                             Visibility="Collapsed"
                              Foreground="White"
                              Background="#332269"
                              BorderThickness="2"
@@ -330,7 +334,7 @@
                 BorderBrush="#110034"
                 BorderThickness="2"
                 Foreground="White"
-                Background="#332269"
+                Background="#990000"
                 Content="Delete Product"
                 Click="DeleteProductButton_Click"/>
 

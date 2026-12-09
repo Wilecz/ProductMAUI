@@ -29,7 +29,7 @@ namespace ProductWPF
         }
         private void ProductListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-
+            
         }
         private void ChangeProductButton_Click(object sender, RoutedEventArgs e)
         {
@@ -105,6 +105,12 @@ namespace ProductWPF
             {
                 MessageBox.Show("Invalid input. Please check the values and try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+            NameAddTextBox.Text = "";
+            CostAddTextBox.Text = "";
+            CategoryAddTextBox.Text = "";
+            QuantityAddTextBox.Text = "";
+            ProducerAddTextBox.Text = "";
+            ColorAddTextBox.Text = "";
             LoadProducts();
         }
         private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
@@ -127,30 +133,37 @@ namespace ProductWPF
             }
 
             string type = selectedType.Content?.ToString() ?? string.Empty;
+            try
+            {
+                ProducerAddTextBox.Visibility = type == "Parts" ? Visibility.Visible : Visibility.Collapsed;
+                ProducerAddTextBlock.Visibility = type == "Parts" ? Visibility.Visible : Visibility.Collapsed;
+                ColorAddTextBox.Visibility = type == "Accessory" ? Visibility.Visible : Visibility.Collapsed;
+                ColorAddTextBlock.Visibility = type == "Accessory" ? Visibility.Visible : Visibility.Collapsed;
+            }
+            catch
+            {
 
-            ProducerAddTextBox.Visibility = type == "Parts" ? Visibility.Visible : Visibility.Collapsed;
-            ProducerAddTextBlock.Visibility = type == "Parts" ? Visibility.Visible : Visibility.Collapsed;
-            ColorAddTextBox.Visibility = type == "Accessory" ? Visibility.Visible : Visibility.Collapsed;
-            ColorAddTextBlock.Visibility = type == "Accessory" ? Visibility.Visible : Visibility.Collapsed;
+            }
         }
-        private void SortByListBoxChanged(object sender, SelectionChangedEventArgs e)
+        private void SortByComboBoxChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (SortByListBox.SelectedItem is not ListBoxItem selectedSort)
+            if (SortByComboBox.SelectedItem is not ComboBoxItem selectedSort)
             {
                 return;
             }
 
             string sortBy = selectedSort.Content.ToString();
-
-            products = sortBy switch
+            if (products != null)
             {
-                "Name" => products.OrderBy(p => p.Name).ToList(),
-                "Cost" => products.OrderBy(p => p.Cost).ToList(),
-                "Category" => products.OrderBy(p => p.Category).ToList(),
-                "Quantity" => products.OrderBy(p => p.Quantity).ToList()
-            };
-
-            LoadProducts();
+                products = sortBy switch
+                {
+                    "Name" => products.OrderBy(p => p.Name).ToList(),
+                    "Cost" => products.OrderBy(p => p.Cost).ToList(),
+                    "Category" => products.OrderBy(p => p.Category).ToList(),
+                    "Quantity" => products.OrderBy(p => p.Quantity).ToList()
+                };
+                LoadProducts();
+            }
         }
         private void LoadProducts()
         {
