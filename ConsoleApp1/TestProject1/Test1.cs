@@ -144,5 +144,29 @@ namespace TestProject1
             var foundProducts = Products.Search(products, searchName);
             Assert.AreEqual(expectedCost, foundProducts[0].Cost, $"Expected cost {expectedCost} for product '{searchName}', but found {foundProducts[0].Cost}.");
         }
+        [TestMethod]
+        public void validationTest()
+        {
+            string? result = ProductValidation.Check("Product 1", "10.5", "5", "A");
+            Assert.IsNull(result, $"Expected validation to pass, but got error: {result}");
+        }
+        [TestMethod]
+        public void validationTest_InvalidCost()
+        {
+            string? result = ProductValidation.Check("Product 1", "-10.5", "5", "A");
+            Assert.AreEqual("Cost has to be a positive number.", result, $"Expected validation error for negative cost, but got: {result}");
+        }
+        [TestMethod]
+        public void validationTest_InvalidQuantity()
+        {
+            string? result = ProductValidation.Check("Product 1", "10.5", "-5", "A");
+            Assert.AreEqual("Quantity has to be a non-negative number.", result, $"Expected validation error for negative quantity, but got: {result}");
+        }
+        [TestMethod]
+        public void validationTest_EmptyName()
+        {
+            string? result = ProductValidation.Check("", "10.5", "5", "A");
+            Assert.AreEqual("Type Name", result, $"Expected validation error for empty name, but got: {result}");
+        }
     }
 }
