@@ -1,15 +1,17 @@
 using ClassLibrary;
+using System.Text.Json;
+
 namespace Product;
 
 public partial class DetailsPage : ContentPage, IQueryAttributable
 {
+    private readonly ProductRepository repository;
     private Products? product;
-    private List<Products>? productsList;
-    private List<ProductInterface>? allProducts;
 
-    public DetailsPage()
+    public DetailsPage(ProductRepository repository)
     {
         InitializeComponent();
+        this.repository = repository;
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -23,16 +25,6 @@ public partial class DetailsPage : ContentPage, IQueryAttributable
             ProductPriceEntry.Text = product.Cost.ToString("0.##");
             ProductQuantityEntry.Text = product.Quantity.ToString();
             ProductCategoryPicker.SelectedItem = product.Category.ToString();
-        }
-
-        if (query.TryGetValue("ProductsList", out var productsListValue) && productsListValue is List<Products> selectedProductsList)
-        {
-            productsList = selectedProductsList;
-        }
-
-        if (query.TryGetValue("AllProducts", out var allProductsValue) && allProductsValue is List<ProductInterface> selectedAllProducts)
-        {
-            allProducts = selectedAllProducts;
         }
     }
 
@@ -55,18 +47,31 @@ public partial class DetailsPage : ContentPage, IQueryAttributable
             return;
         }
 
+        var previousName = product.Name;
+        var previousCost = product.Cost;
+        var previousCategory = product.Category;
+        var previousQuantity = product.Quantity;
         product.Name = ProductNameEntry.Text.Trim();
         product.Cost = cost;
         product.Category = category;
         product.Quantity = quantity;
-        descriptionLabel.Text = product.Description();
 
+        if (!await SaveProductsAsync())
+        {
+            product.Name = previousName;
+            product.Cost = previousCost;
+            product.Category = previousCategory;
+            product.Quantity = previousQuantity;
+            return;
+        }
+
+        descriptionLabel.Text = product.Description();
         await DisplayAlertAsync("Success", "Product details updated successfully.", "OK");
     }
 
     private async void ButtonRemover(object? sender, EventArgs e)
     {
-        if (product is null || productsList is null || allProducts is null)
+        if (product is null)
         {
             await DisplayAlertAsync("Error", "The product could not be removed.", "OK");
             return;
@@ -78,10 +83,36 @@ public partial class DetailsPage : ContentPage, IQueryAttributable
             return;
         }
 
-        productsList.Remove(product);
-        allProducts.Remove(product);
+        var index = repository.Products.IndexOf(product);
+        if (index < 0)
+        {
+            await DisplayAlertAsync("Error", "The product could not be found in the saved list.", "OK");
+            return;
+        }
+
+        repository.Products.RemoveAt(index);
+        if (!await SaveProductsAsync())
+        {
+            repository.Products.Insert(index, product);
+            return;
+        }
+
         await DisplayAlertAsync("Success", "Product removed successfully.", "OK");
         await Shell.Current.GoToAsync("..");
+    }
+
+    private async Task<bool> SaveProductsAsync()
+    {
+        try
+        {
+            await repository.SaveAsync();
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            await DisplayAlertAsync("Storage error", $"Products could not be saved: {ex.Message}", "OK");
+            return false;
+        }
     }
 
     private async void BackButtonClicked(object? sender, EventArgs e)

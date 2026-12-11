@@ -15,6 +15,11 @@ namespace Product
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddSingleton<ProductRepository>();
+            builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddSingleton<AppShell>();
+            builder.Services.AddTransient<DetailsPage>();
+
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
